@@ -1,0 +1,47 @@
+name: Automated CI Pipeline
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  python-backend-py:
+    name: Python (backend-py)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run Tests
+        run: |
+          cd backend-py && pip install --upgrade pip
+          cd backend-py && if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          cd backend-py && pytest -v || pytest || python -m unittest discover -v
+  node-backend-node:
+    name: Node.js (backend-node)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run Tests
+        run: |
+          cd backend-node && npm install
+          cd backend-node && npm test --if-present
+  go-backend-go:
+    name: Go (backend-go)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+      - name: Run Tests
+        run: |
+          cd backend-go && go test -v ./...
+
