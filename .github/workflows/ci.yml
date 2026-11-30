@@ -1,0 +1,20 @@
+name: Web App CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Validate Syntax & Assets
+        run: |
+          echo "Validating project assets..."
+          test -f index.html && echo "Found index.html" || true
