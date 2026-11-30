@@ -1,0 +1,1 @@
+Review the test code in 'authService.test.js' and identify the issue causing the test to fail. Correct the code as necessary.
