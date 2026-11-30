@@ -1,1 +1,5 @@
-Please review the test case 'TestRateLimiter_AllowedRequest' in 'limiter_test.go' and ensure that the expected error is correctly handled. The error message suggests that the test is expecting a nil error but is receiving a non-nil interface of type '*limiter.LimiterError'.
+Add a package declaration at the beginning of the 'limiter_test.go' file. The correct format should be: 
+
+```go
+package limiter_test
+```
