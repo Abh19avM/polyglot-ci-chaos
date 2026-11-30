@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberChaos Arena - Polyglot CI Benchmark</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <!--
+    SUBTLE DOM RACE CONDITION BUG:
+    This script tag is placed synchronously in the <head> WITHOUT `defer` or `async`.
+    When the browser parses this tag, it immediately fetches and executes `game.js`
+    BEFORE the DOM elements inside <body> (specifically <canvas id="game-canvas">) exist!
+  -->
+  <script src="game.js"></script>
+</head>
+<body>
+  <div class="hud-container">
+    <header class="hud-header">
+      <div class="status-indicator">
+        <span class="dot"></span>
+        <span class="status-text">SYSTEM ONLINE: POLYGLOT_CHAOS</span>
+      </div>
+      <div class="score-board">
+        <span>SCORE: <strong id="score">0</strong></span>
+        <span>LEVEL: <strong id="level">1</strong></span>
+      </div>
+    </header>
+
+    <main class="viewport">
+      <canvas id="game-canvas" width="800" height="500"></canvas>
+    </main>
+
+    <footer class="hud-footer">
+      <p class="controls-hint">Controls: [W/A/S/D] Move | [SPACE] Laser Pulse | [ESC] Pause</p>
+      <div id="debug-log" class="debug-terminal"></div>
+    </footer>
+  </div>
+</body>
+</html>
