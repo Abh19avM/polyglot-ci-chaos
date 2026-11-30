@@ -1,4 +1,4 @@
-name: Web App CI
+name: Polyglot Matrix CI
 
 on:
   push:
@@ -8,13 +8,43 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  python-tests:
+    name: Python Microservice
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Validate Syntax & Assets
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run Pytest
         run: |
-          echo "Validating project assets..."
-          test -f index.html && echo "Found index.html" || true
+          cd backend-py
+          pip install -r requirements.txt
+          pytest -v
+
+  node-tests:
+    name: Node.js Microservice
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run Jest
+        run: |
+          cd backend-node
+          npm install
+          npm test
+
+  go-tests:
+    name: Go Microservice
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+      - name: Run Go Tests
+        run: |
+          cd backend-go
+          go test -v ./...
